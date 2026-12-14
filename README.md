@@ -3,42 +3,37 @@
 _Encode/decode packed semver-compliant version values to/from uin16 or uint32_
 
 
-__Encode__
+__Encode/Decode__
 ```go
   version, _ := ver.EncodeSemVer16(ver.SemVer16{  Major: 1,
                                                   Minor: 0,
                                                   Patch: 1,
                                                   Tag: ver.Alpha,
                                                   TagVersion: 3})
-```
 
-__Decode__
-```go
-version := 4117
-fmt.Println(ver.DecodeSemVer16(ver).String())
+  fmt.Println(version, "->", ver.DecodeSemVer16(ver).String())
 ```
-
-_Prints `1.0.1 beta-1`_
+_Prints `4114 -> 1.0.1 alpha-3`_
 
 __Compare__
 ```go
-  // 4114
-  oldVersion, _ := ver.EncodeSemVer16(ver.SemVer16{ Major: 1,
-                                                    Minor: 0,
-                                                    Patch: 1,
-                                                    Tag: ver.Alpha,
-                                                    TagVersion: 3})
+  var fileVersion uint16
+  if err := binary.Read(f, binary.LittleEndian, &fileVersion); err != nil {
+    panic(err)
+  }
 
-  // 4116
-  newVersion, _ := ver.EncodeSemVer16(ver.SemVer16{ Major: 1,
+  thisVersion, err := ver.EncodeSemVer16(ver.SemVer16{ Major: 1,
                                                     Minor: 0,
                                                     Patch: 1,
                                                     Tag: ver.Beta,
                                                     TagVersion: 1})
+  if err != nil {
+    panic(err)
+  }
 
   // just compare versions directly
-  if newVersion > oldVersion {
-    // newer
+  if fileVersion < thisVersion {
+    // do something
   }
 ```
 
