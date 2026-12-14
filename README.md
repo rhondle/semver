@@ -9,7 +9,7 @@ __Encode/Decode__
                                                   Minor: 0,
                                                   Patch: 1,
                                                   Tag: ver.Alpha,
-                                                  TagVersion: 3})
+                                                  Build: 3})
 
   fmt.Println(version, "->", ver.DecodeSemVer16(ver).String())
 ```
@@ -26,7 +26,7 @@ __Compare__
                                                     Minor: 0,
                                                     Patch: 1,
                                                     Tag: ver.Beta,
-                                                    TagVersion: 1})
+                                                    Build: 1})
   if err != nil {
     panic(err)
   }
@@ -45,14 +45,15 @@ _Encoding_
 
 The Major, Minor and Patch are each encoded as 4 bits each; with a range of 2^4 or 0-15 for each field.
 
-The remaining four bits are split into `Tag` and `Build`, allowing versioned tags for `alpha-`, `beta-`, `rc-` and `release`. Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
+The remaining four bits are split into `Tag` and `Build`, allowing versioned tags for `alpha-`, `beta-`, `rc-`. Note that `.String()` ignores the `build` value for `release`.
+nb. Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
 
 ```
   1111110000000000
   5432109876543210
   MMMMmmmmppppssvv
      |   |   | | |
-     |   |   | | +-- build version
+     |   |   | | +-- build
      |   |   | +---- tag
      |   |   +------ patch
      |   +---------- minor
@@ -72,7 +73,7 @@ Both the 16 and 32 bit versions rely on the same type, called `SemVer16` and `Se
   Minor      uint
   Patch      uint
   Tag        TagType
-  TagVersion uint
+  Build      uint
 ```
 
 ## uint32
@@ -84,7 +85,7 @@ If storage constraints are not a concern, then use this version instead. The lay
   10987654321098765432109876543210
   MMMMMMMMmmmmmmmmppppppppssvvvvvv
          |       |       | |     |
-         |       |       | |     +-- build version
+         |       |       | |     +-- build
          |       |       | +-------- tag
          |       |       +---------- patch
          |       +------------------ minor
