@@ -35,5 +35,10 @@ func DecodeSemVer16(v uint16) SemVer16 {
 }
 
 func (s SemVer16) String() string {
-	return fmt.Sprintf("%d.%d.%d %s-%d", s.Major, s.Minor, s.Patch, s.Tag, s.TagVersion)
+	if s.Tag == Release {
+		// ignore build version on release
+		return fmt.Sprintf("%d.%d.%d %s", s.Major, s.Minor, s.Patch, s.Tag)
+	} else {
+		return fmt.Sprintf("%d.%d.%d %s-%d", s.Major, s.Minor, s.Patch, s.Tag, s.TagVersion)
+	}
 }

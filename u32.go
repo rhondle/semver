@@ -36,5 +36,9 @@ func DecodeSemVer32(v uint32) SemVer32 {
 }
 
 func (s SemVer32) String() string {
-	return fmt.Sprintf("%d.%d.%d %s-%d", s.Major, s.Minor, s.Patch, s.Tag, s.TagVersion)
+	if s.Tag == Release {
+		return fmt.Sprintf("%d.%d.%d %s", s.Major, s.Minor, s.Patch, s.Tag)
+	} else {
+		return fmt.Sprintf("%d.%d.%d %s-%d", s.Major, s.Minor, s.Patch, s.Tag, s.TagVersion)
+	}
 }
