@@ -45,9 +45,7 @@ _Encoding_
 
 The Major, Minor and Patch are each encoded as 4 bits each; with a range of 2^4 or 0-15 for each field.
 
-The remaining four bits are split into Tag and Tag Version, allowing versioned tags for alpha-, beta-, rc- and release. Due to the constraints of uint16, only tagged versions 1..4 are supported (eg, rc-3).
-
-If this poses an issue for your application, use the 32-bit version instead.
+The remaining four bits are split into `Tag` and `Build`, allowing versioned tags for `alpha-`, `beta-`, `rc-` and `release`. Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
 
 ```
   1111110000000000
@@ -60,7 +58,6 @@ If this poses an issue for your application, use the 32-bit version instead.
      |   +---------- minor
      +-------------- major
 ```
-
 
 These functions and methods are available for 16-bit version tags:
 ```
@@ -80,7 +77,7 @@ Both the 16 and 32 bit versions rely on the same type, called `SemVer16` and `Se
 
 ## uint32
 
-If storage constraints are not a concern, then use this version instead. The layout follows the 16-bit version, but expands the major/minor/patch fields to 8 bits and the build version to 6 bits.
+If storage constraints are not a concern, then use this version instead. The layout follows the 16-bit version, but expands the major/minor/patch fields to 8 bits (0-255) and the build version to 6 bits (1-65).
 
 ```
   33222222222211111111110000000000
