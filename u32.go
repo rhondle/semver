@@ -5,9 +5,9 @@ import "fmt"
 type SemVer32 semVer
 
 const (
-	Major32Max     = 255
-	Minor32Max     = 255
-	Patch32Max     = 255
+	Major32Max       = 255
+	Minor32Max       = 255
+	Patch32Max       = 255
 	buildVersionMask = 1<<6 - 1 // 0x3F
 )
 
@@ -27,18 +27,18 @@ func EncodeSemVer32(v SemVer32) (uint32, error) {
 
 func DecodeSemVer32(v uint32) SemVer32 {
 	return SemVer32{
-		Major:      uint(v>>24) & Major32Max,
-		Minor:      uint(v>>16) & Minor32Max,
-		Patch:      uint(v>>8) & Patch32Max,
-		Tag:        TagType((v >> 6) & BuildMax),
-		Build:      uint(v&buildVersionMask) + BuildMin,
+		Major: uint(v>>24) & Major32Max,
+		Minor: uint(v>>16) & Minor32Max,
+		Patch: uint(v>>8) & Patch32Max,
+		Tag:   TagType((v >> 6) & BuildMax),
+		Build: uint(v&buildVersionMask) + BuildMin,
 	}
 }
 
-func (s SemVer32) String() string {
-	if s.Tag == Release {
-		return fmt.Sprintf("%d.%d.%d %s", s.Major, s.Minor, s.Patch, s.Tag)
+func (v SemVer32) String() string {
+	if v.Tag == Release {
+		return fmt.Sprintf("%d.%d.%d", v.Major, v.Minor, v.Patch)
 	} else {
-		return fmt.Sprintf("%d.%d.%d %s-%d", s.Major, s.Minor, s.Patch, s.Tag, s.Build)
+		return fmt.Sprintf("%d.%d.%d-%s.%d", v.Major, v.Minor, v.Patch, v.Tag, v.Build)
 	}
 }

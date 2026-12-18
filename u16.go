@@ -26,19 +26,18 @@ func EncodeSemVer16(v SemVer16) (uint16, error) {
 
 func DecodeSemVer16(v uint16) SemVer16 {
 	return SemVer16{
-		Major:      uint(v>>12) & Major16Max,
-		Minor:      uint(v>>8) & Minor16Max,
-		Patch:      uint(v>>4) & Patch16Max,
-		Tag:        TagType((v >> 2) & BuildMax),
-		Build:      uint(v>>0)&(1<<2-1) + BuildMin,
+		Major: uint(v>>12) & Major16Max,
+		Minor: uint(v>>8) & Minor16Max,
+		Patch: uint(v>>4) & Patch16Max,
+		Tag:   TagType((v >> 2) & BuildMax),
+		Build: uint(v>>0)&(1<<2-1) + BuildMin,
 	}
 }
 
-func (s SemVer16) String() string {
-	if s.Tag == Release {
-		// ignore build version on release
-		return fmt.Sprintf("%d.%d.%d %s", s.Major, s.Minor, s.Patch, s.Tag)
+func (v SemVer16) String() string {
+	if v.Tag == Release {
+		return fmt.Sprintf("%d.%d.%d", v.Major, v.Minor, v.Patch)
 	} else {
-		return fmt.Sprintf("%d.%d.%d %s-%d", s.Major, s.Minor, s.Patch, s.Tag, s.Build)
+		return fmt.Sprintf("%d.%d.%d-%s.%d", v.Major, v.Minor, v.Patch, v.Tag, v.Build)
 	}
 }
