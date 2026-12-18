@@ -1,34 +1,34 @@
 # SemVer
 
-_Encode/decode packed semver-compliant version values to/from uin16 or uint32_
+_Encode/decode packed semver-compliant version values to/from uint16 or uint32_
 
 
 __Encode/Decode__
 ```go
-  version, _ := ver.EncodeSemVer16(ver.SemVer16{  Major: 1,
-                                                  Minor: 0,
-                                                  Patch: 1,
-                                                  Tag: ver.Alpha,
-                                                  Build: 3})
+  version, _ := v.EncodeSemVer16(ver.SemVer16{  Major: 1,
+                                                Minor: 0,
+                                                Patch: 1,
+                                                Tag:   v.Alpha,
+                                                Build: 3})
 
-  fmt.Println(version, "->", ver.DecodeSemVer16(ver).String())
+  fmt.Println(version, "->", v.DecodeSemVer16(ver).String())
 ```
-_Prints `4114 -> 1.0.1 alpha-3`_
+_Prints `4114 -> 1.0.1-alpha.3`_
 
 __Compare__
 
-Usually, comparing major.minor.patch (ignoring tag/build) is preferred. For this, use the helper `Compare`:
+For most use cases,  comparing major.minor.patch - ignoring tag/build - is preferred. For this, use the helper `Compare`:
 
 ```go
-  ver.Compare(4113, 4118)
+  v.Compare(4113, 4118)
   // == 0
 
-  ver.Compare(4113, 4128)
+  v.Compare(4113, 4128)
   // == 1
 
 ```
 
-However, if you explicitly want to make an exact comparison - including the tag and build - compare the values directly:
+However, if you explicitly want to make an exact comparison - including the tag and build - compare the values directly.
 
 ```go
   var fileVersion uint16
@@ -36,19 +36,35 @@ However, if you explicitly want to make an exact comparison - including the tag 
     panic(err)
   }
 
-  thisVersion, err := ver.EncodeSemVer16(ver.SemVer16{ Major: 1,
+  thisVersion, err := v.EncodeSemVer16(v.SemVer16{  Major: 1,
                                                     Minor: 0,
                                                     Patch: 1,
-                                                    Tag: ver.Beta,
+                                                    Tag:   v.Beta,
                                                     Build: 1})
   if err != nil {
     panic(err)
   }
 
-  // just compare versions directly
-  if fileVersion < thisVersion {
-    // do something
+  fmt.Print("Using Compare(): ")
+  switch Compare(thisVersion, fileVersion) {
+    case 0:
+  	  fmt.Println("Equal")
+    case 1:
+  	  fmt.Println("Newer")
+    case -1:
+  	  fmt.Println("Older")
   }
+
+  fmt.Print("Direct comparison: ")
+  switch {
+    case fileVersion == thisVersion:
+	    fmt.Println("Equal")
+    case fileVersion > thisVersion:
+	    fmt.Println("Newer")
+    case fileVersion < thisVersion:
+	    fmt.Println("Older")
+}
+
 ```
 
 ## uint16
