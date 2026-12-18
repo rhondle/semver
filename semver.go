@@ -48,21 +48,23 @@ func (s TagType) String() string {
 
 // compare two values, ignoring the tag/build suffix
 // this allows direct comparison of versions on major.minor.patch
-// returns 1 if w>v, -1 if w<v and 0 if w==v
 func Compare[T uint16 | uint32](v, w T) int {
 	var mask T
 	switch any(v).(type) {
-	case uint16: // 4 bits
+	case uint16:
 		mask = 15
-	case uint32: // 8 bits
+	case uint32:
 		mask = 255
 	}
 
-	if v&^mask == w&^mask {
+	v, w = v&^mask, w&^mask
+
+	switch {
+	case v < w:
+		return -1
+	case v > w:
+		return 1
+	default:
 		return 0
 	}
-	if w > v {
-		return 1
-	}
-	return -1
 }
