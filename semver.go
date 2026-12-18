@@ -45,3 +45,24 @@ func (s TagType) String() string {
 		panic(fmt.Sprintf("semver: invalid TagType %d", uint8(s)))
 	}
 }
+
+// compare two values, ignoring the tag/build suffix
+// this allows direct comparison of versions on major.minor.patch
+// returns 1 if w>v, -1 if w<v and 0 if w==v
+func Compare[T uint16 | uint32](v, w T) int {
+	var mask T
+	switch any(v).(type) {
+	case uint16: // 4 bits
+		mask = 15
+	case uint32: // 8 bits
+		mask = 255
+	}
+
+	if v&^mask == w&^mask {
+		return 0
+	}
+	if w > v {
+		return 1
+	}
+	return -1
+}
