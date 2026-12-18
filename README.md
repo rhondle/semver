@@ -16,6 +16,20 @@ __Encode/Decode__
 _Prints `4114 -> 1.0.1 alpha-3`_
 
 __Compare__
+
+Usually, comparing major.minor.patch (ignoring tag/build) is preferred. For this, use the helper `Compare`:
+
+```go
+  ver.Compare(4113, 4118)
+  // == 0
+
+  ver.Compare(4113, 4128)
+  // == 1
+
+```
+
+However, if you explicitly want to make an exact comparison - including the tag and build - compare the values directly:
+
 ```go
   var fileVersion uint16
   if err := binary.Read(f, binary.LittleEndian, &fileVersion); err != nil {
@@ -49,8 +63,8 @@ The remaining four bits are split into `Tag` and `Build`, allowing versioned tag
 nb. Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
 
 ```
-  1111110000000000
-  5432109876543210
+     1
+     2   8   4 2 0
   MMMMmmmmppppssvv
      |   |   | | |
      |   |   | | +-- build
@@ -81,8 +95,8 @@ Both the 16 and 32 bit versions rely on the same type, called `SemVer16` and `Se
 If storage constraints are not a concern, then use this version instead. The layout follows the 16-bit version, but expands the major/minor/patch fields to 8 bits (0-255) and the build version to 6 bits (1-65).
 
 ```
-  33222222222211111111110000000000
-  10987654321098765432109876543210
+         2       1 
+         4       6       8 6     0
   MMMMMMMMmmmmmmmmppppppppssvvvvvv
          |       |       | |     |
          |       |       | |     +-- build
