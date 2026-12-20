@@ -1,7 +1,6 @@
 # SemVer
 
-_Encode/decode packed semver-compliant version values to/from uint16 or uint32_
-
+_SemVer flavored versioning for binary files: Encode/decode packed semver-compliant version values to/from uint16 or uint32_
 
 __Encode/Decode__
 ```go
@@ -17,9 +16,9 @@ _Prints `4114 -> 1.0.1-alpha.3`_
 
 __Compare__
 
-There are two ways to easily compare versions; including or excluding the tag and build values.
+There are two ways to easily compare versions: including or excluding the tag and build values.
 
-To compare just the major.minor.patch - ignoring the tag/build values - use the `Compare` helper function. Otherwise, just compare the values directly.
+To only compare _major.minor.patch_ (ignoring tag/build) - use the `Compare` helper function; otherwise, just compare the values directly.
 
 ```go
     // read a packed value from a file, and compare it
@@ -78,15 +77,13 @@ Direct comparison: Newer
 
 ## uint16
 
-Packs and unpacks version values to or from a uint16. While this is perfectly usable, if your project doesn't require the conservation of a few bytes, consider using the 32-bit version instead.
+Packs and unpacks version values to or from a uint16.
 
-_Encoding_
-
-The Major, Minor and Patch are each encoded as 4 bits each; with a range of 2^4 or 0-15 for each field.
+The Major, Minor and Patch are each encoded as 4 bits each; with a range of `2^4 (0-15)` for each field. If this isn't sufficient for your application, consider using 32-bit instead.
 
 The remaining four bits are split into `Tag` and `Build`, allowing versioned tags for `alpha-`, `beta-`, `rc-`. Note that `.String()` ignores the tag and build for `release`; if this is not desirable for your application, you may need to implement your own String() variant.
 
-nb. Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
+Note: Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
 
 ```
      1
@@ -100,7 +97,7 @@ nb. Due to the constraints of uint16, only build versions 1..4 are supported (eg
      +-------------- major
 ```
 
-These functions and methods are available for 16-bit version tags:
+These functions and methods are available:
 ```
   func EncodeSemVer16(v SemVer16) (uint16, error)
   func DecodeSemVer16(v uint16) SemVer16
@@ -132,9 +129,7 @@ The layout follows the 16-bit version, but expands the major/minor/patch fields 
          +-------------------------- major
 ```
 
-These functions and methods are available for 32-bit version tags:
-
-
+These functions and methods are available:
 ```
   func EncodeSemVer32(v SemVer32) (uint32, error)
   func DecodeSemVer32(v uint32) SemVer16
