@@ -79,12 +79,21 @@ Direct comparison: Newer
 
 Packs and unpacks version values to or from a uint16.
 
-The Major, Minor and Patch are each encoded as 4 bits each; with a range of `2^4 (0-15)` for each field. If this isn't sufficient for your application, consider using 32-bit instead.
+The Major, Minor and Patch are each encoded as 4 bits each; with a range of `2^4 (0-15)` for each field.
 
 The remaining four bits are split into `Tag` and `Build`, allowing versioned tags for `alpha-`, `beta-`, `rc-`. Note that `.String()` ignores the tag and build for `release`; if this is not desirable for your application, you may need to implement your own String() variant.
 
 Note: Due to the constraints of uint16, only build versions 1..4 are supported (eg, `rc-3`).
 
+If these limitations aren't sufficient for your application, consider using 32-bit instead.
+
+_Examples_
+```
+1.0.9-alpha-2
+15.15.15-rc.4
+```
+
+_Bitmask_
 ```
      1
      2   8   4 2 0
@@ -117,6 +126,13 @@ Both the 16 and 32 bit versions rely on the same type, called `SemVer16` and `Se
 
 The layout follows the 16-bit version, but expands the major/minor/patch fields to 8 bits (0-255) and the build version to 6 bits (1-65).
 
+_Examples_
+```
+1.5.29-alpha.9
+255.255.255-rc.64
+```
+
+_Bitmask_
 ```
          2       1 
          4       6       8 6     0
@@ -132,6 +148,6 @@ The layout follows the 16-bit version, but expands the major/minor/patch fields 
 These functions and methods are available:
 ```
   func EncodeSemVer32(v SemVer32) (uint32, error)
-  func DecodeSemVer32(v uint32) SemVer16
+  func DecodeSemVer32(v uint32) SemVer32
   func (v SemVer32) String() string
 ```
