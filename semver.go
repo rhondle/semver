@@ -25,7 +25,6 @@ type semVer struct {
 const (
 	TagMax   = 3
 	BuildMin = 1
-	BuildMax = 3
 )
 
 var ErrorBounds = errors.New("semver: field out of range")
