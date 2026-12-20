@@ -124,7 +124,7 @@ Both the 16 and 32 bit versions rely on the same type, called `SemVer16` and `Se
 
 ## uint32
 
-The layout follows the 16-bit version, but expands the major/minor/patch fields to 8 bits (0-255) and the build version to 6 bits (1-65).
+The layout follows the 16-bit version, but expands the major/minor/patch fields to 8 bits (0-255) and the build version to 6 bits (1-64).
 
 _Examples_
 ```
